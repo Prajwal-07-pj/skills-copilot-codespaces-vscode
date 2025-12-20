@@ -40,8 +40,8 @@ const UploadPanel = ({ onUploadComplete, disabled }: UploadPanelProps) => {
         (async () => {
           try {
             const ab = await f.arrayBuffer();
-            // Use CDN worker as a simple setup; can be replaced with local worker file if needed
-            GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            // Use unpkg CDN for pdf.js worker
+            GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js`;
             const pdf = await getDocument({ data: ab }).promise;
             let fullText = '';
             for (let i = 1; i <= pdf.numPages; i++) {
